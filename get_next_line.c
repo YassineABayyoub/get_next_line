@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 static char	*read_until_newline(char *line, int fd)
 {
@@ -37,29 +38,43 @@ static char	*read_until_newline(char *line, int fd)
 	return (line);
 }
 
+static char	*extract_line(t_fd *file)
+{
+	char	*line;
+	char	*rest;
+	size_t	i;
+
+	i = find_new_line(file->line);
+	line = ft_substr(file->line, 0, i);
+	rest = ft_substr(file->line, i, ft_strlen(file->line) - i);
+	free(file->line);
+	file->line = rest;
+	if (!line || !rest)
+	{
+		free(line);
+		free(rest);
+		file->line = NULL;
+		return (NULL);
+	}
+	return (line);
+}
+
 char	*get_next_line(int fd)
 {
-	static char	*line;
-	char		*ret_line;
-	char		*temp;
-	size_t		i;
+	static t_fd	*list;
+	t_fd		*node;
+	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	line = read_until_newline(line, fd);
-	if (!line)
+	node = find_fd(&list, fd);
+	if (!node)
 		return (NULL);
-	i = find_new_line(line);
-	ret_line = ft_substr(line, 0, i);
-	temp = ft_substr(line, i, ft_strlen(line) - i);
-	free(line);
-	line = temp;
-	if (!ret_line || !line)
-	{
-		free(ret_line);
-		free(line);
-		line = NULL;
-		return (NULL);
-	}
-	return (ret_line);
+	line = NULL;
+	node->line = read_until_newline(node->line, fd);
+	if (node->line)
+		line = extract_line(node);
+	if (!node->line || !*node->line)
+		remove_fd(&list, node);
+	return (line);
 }
