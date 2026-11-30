@@ -22,7 +22,6 @@
 
 char	*get_next_line(int fd);
 size_t	ft_strlen(const char *s);
-int		has_new_line(const char *s);
 size_t	find_new_line(const char *s);
 char	*ft_strjoin_free(char *s1, const char *s2);
 char	*ft_substr(const char *s, size_t start, size_t len);

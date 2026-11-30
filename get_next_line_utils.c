@@ -20,11 +20,11 @@ size_t	ft_strlen(const char *s)
 	if (!s)
 		return (0);
 	while (s[i])
-		++i;
+		i++;;
 	return (i);
 }
 
-int	has_new_line(const char *s)
+size_t	find_new_line(const char *s)
 {
 	size_t	i;
 
@@ -34,22 +34,10 @@ int	has_new_line(const char *s)
 	while (s[i])
 	{
 		if (s[i] == '\n')
-			return (1);
-		++i;
+			return (i + 1);
+		i++;
 	}
 	return (0);
-}
-
-size_t	find_new_line(const char *s)
-{
-	size_t	i;
-
-	i = 0;
-	while (s[i] && s[i] != '\n')
-		++i;
-	if (s[i] == '\n')
-		++i;
-	return (i);
 }
 
 char	*ft_strjoin_free(char *s1, const char *s2)
@@ -91,7 +79,7 @@ char	*ft_substr(const char *s, size_t start, size_t len)
 	while (i < len)
 	{
 		sub[i] = s[start + i];
-		++i;
+		i++;;
 	}
 	sub[i] = '\0';
 	return (sub);
