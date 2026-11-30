@@ -6,7 +6,7 @@
 /*   By: yabouayy <yabouayy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                + +#+#+#+#+#+ +#+           */
 /*   Created: 2026/11/26 13:00:02 by yabouayy          #+#    #+#             */
-/*   Updated: 2026/11/26 13:00:02 by yabouayy         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:55:22 by yabouayy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ size_t	ft_strlen(const char *s)
 	if (!s)
 		return (0);
 	while (s[i])
-		i++;;
+		i++;
 	return (i);
 }
 
@@ -79,7 +79,7 @@ char	*ft_substr(const char *s, size_t start, size_t len)
 	while (i < len)
 	{
 		sub[i] = s[start + i];
-		i++;;
+		i++;
 	}
 	sub[i] = '\0';
 	return (sub);

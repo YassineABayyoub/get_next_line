@@ -30,7 +30,7 @@ The goal of the project is to practise static variables, dynamic memory and the 
 | Part | Files |
 |---|---|
 | Mandatory | `get_next_line.c`, `get_next_line_utils.c`, `get_next_line.h` |
-| Bonus | `get_next_line_bonus.c`, `get_next_line_bonus.h` |
+| Bonus | `get_next_line_bonus.c`, `get_next_line_bonus.h`, `get_next_line_utils_bonus.c` |
 
 ### Usage example
 

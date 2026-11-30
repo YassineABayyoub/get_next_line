@@ -6,7 +6,7 @@
 /*   By: yabouayy <yabouayy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                + +#+#+#+#+#+ +#+           */
 /*   Created: 2026/11/29 14:22:31 by yabouayy          #+#    #+#             */
-/*   Updated: 2026/11/29 14:22:31 by yabouayy         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:55:16 by yabouayy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define GET_NEXT_LINE_BONUS_H
 
 # include <stdlib.h>
+# include <unistd.h>
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
 # endif

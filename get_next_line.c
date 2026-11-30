@@ -6,7 +6,7 @@
 /*   By: yabouayy <yabouayy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                + +#+#+#+#+#+ +#+           */
 /*   Created: 2026/11/26 12:50:50 by yabouayy          #+#    #+#             */
-/*   Updated: 2026/11/26 12:50:50 by yabouayy         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:55:12 by yabouayy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,23 +46,22 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	line = NULL;
-	ret_line = read_until_newline(line, fd);
-	if (!line)
+	ret_line = read_until_newline(ret_line, fd);
+	if (!ret_line)
 		return (NULL);
-	i = find_new_line(line);
+	i = find_new_line(ret_line);
 	if (!i)
-		i = ft_strlen(line);
+		i = ft_strlen(ret_line);
 	line = ft_substr(ret_line, 0, i);
-	temp = ft_substr(ret_line, i, ft_strlen(line) - i);
+	temp = ft_substr(ret_line, i, ft_strlen(ret_line) - i);
 	free(ret_line);
 	ret_line = temp;
-	if (!ret_line || !line)
+	if (!temp)
+		return (free(line), NULL);
+	if (!line || !*temp)
 	{
 		free(ret_line);
-		free(line);
 		ret_line = NULL;
-		return (NULL);
 	}
 	return (line);
 }

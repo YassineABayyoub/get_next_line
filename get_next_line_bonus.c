@@ -6,7 +6,7 @@
 /*   By: yabouayy <yabouayy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                + +#+#+#+#+#+ +#+           */
 /*   Created: 2026/11/29 14:20:59 by yabouayy          #+#    #+#             */
-/*   Updated: 2026/11/29 14:20:59 by yabouayy         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:55:15 by yabouayy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static char	*read_until_newline(char *line, int fd)
 	if (!buf)
 		return (free(line), NULL);
 	bytes_read = 1;
-	while (find_new_line(line) && bytes_read > 0)
+	while (!find_new_line(line) && bytes_read > 0)
 	{
 		bytes_read = read(fd, buf, BUFFER_SIZE);
 		if (bytes_read < 0)
